@@ -33,6 +33,7 @@ export const TITULOS: Record<string, string> = {
   areas: 'Áreas y Metas',
   rutina: 'Rutina Semanal y Diaria',
   habitos: 'Mis Hábitos',
+  diario: 'Mi Diario',
   asistente: 'Asistente IA',
   estadisticas: 'Mi Progreso',
 };

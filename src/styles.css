@@ -2057,6 +2057,102 @@ body.light .eq-task{background:#f7f9fa;border:1px solid var(--line)}
 }
 .hv-add-btn:hover{filter:brightness(1.15)}
 
+/* ===== Diary View ===== */
+.diary-view{padding:28px 32px;max-width:800px;margin:0 auto;animation:viewFadeIn .3s ease}
+.diary-header{font-size:22px;font-weight:700;margin-bottom:18px}
+
+.diary-kpis{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.diary-kpi{
+  background:var(--panel);border-radius:var(--radius);padding:12px 18px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;min-width:80px;
+}
+.diary-kpi-num{font-size:18px;font-weight:700}
+.diary-kpi-label{font-size:11px;color:var(--text-dim)}
+
+.diary-editor{
+  background:var(--panel);border-radius:var(--radius);padding:20px;margin-bottom:20px;
+  border:1px solid var(--line);
+}
+.diary-editor-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.diary-editor-date{font-size:15px;font-weight:600}
+.diary-editor-badge{
+  font-size:11px;background:var(--accent);color:#fff;border-radius:12px;padding:2px 10px;
+}
+
+.diary-mood-picker{margin-bottom:12px}
+.diary-mood-label{font-size:13px;color:var(--text-dim);display:block;margin-bottom:6px}
+.diary-moods{display:flex;gap:6px}
+.diary-moods.small{margin-bottom:8px}
+.diary-mood-btn{
+  font-size:24px;width:42px;height:42px;border-radius:50%;
+  background:var(--panel-2);border:2px solid transparent;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;cursor:pointer;
+}
+.diary-mood-btn:hover{background:var(--line)}
+.diary-mood-btn.active{
+  border-color:var(--accent);background:var(--accent-dark);
+  transform:scale(1.15);
+}
+.diary-moods.small .diary-mood-btn{font-size:18px;width:32px;height:32px}
+
+.diary-textarea{
+  width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius);
+  color:var(--text);padding:12px;font-size:14px;line-height:1.6;resize:vertical;
+  min-height:100px;font-family:inherit;
+}
+.diary-textarea:focus{outline:none;border-color:var(--accent)}
+.diary-textarea::placeholder{color:var(--text-dim)}
+
+.diary-save-btn{
+  margin-top:10px;padding:8px 20px;border-radius:var(--radius);
+  background:var(--accent);color:#fff;font-size:13px;font-weight:600;
+  transition:filter .12s;
+}
+.diary-save-btn:hover{filter:brightness(1.15)}
+
+.diary-filter{margin-bottom:16px}
+.diary-filter-select{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  color:var(--text);padding:6px 12px;font-size:13px;
+}
+
+.diary-entries{display:flex;flex-direction:column;gap:12px}
+.diary-empty{text-align:center;padding:40px;color:var(--text-dim);font-size:14px}
+
+.diary-entry{
+  background:var(--panel);border-radius:var(--radius);padding:16px;
+  border-left:3px solid var(--line);transition:border-color .15s;
+}
+.diary-entry.today{border-left-color:var(--accent)}
+.diary-entry:hover{border-left-color:var(--accent-soft)}
+
+.diary-entry-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.diary-entry-left{display:flex;align-items:center;gap:8px}
+.diary-entry-emoji{font-size:20px}
+.diary-entry-date{font-size:13px;font-weight:600;color:var(--text-dim)}
+.diary-entry-actions{display:flex;gap:4px}
+.diary-entry-btn{
+  font-size:14px;padding:4px 6px;border-radius:4px;opacity:.5;
+  transition:opacity .15s;
+}
+.diary-entry-btn:hover{opacity:1}
+
+.diary-entry-body{
+  font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word;
+}
+
+.diary-entry-edit{display:flex;flex-direction:column;gap:8px}
+.diary-entry-edit-actions{display:flex;gap:8px}
+.diary-edit-save{
+  padding:6px 14px;border-radius:var(--radius);background:var(--accent);
+  color:#fff;font-size:12px;font-weight:600;
+}
+.diary-edit-cancel{
+  padding:6px 14px;border-radius:var(--radius);background:var(--panel-2);
+  color:var(--text-dim);font-size:12px;
+}
+
 /* Responsive */
 @media(max-width:700px){
   .stats-kpis{grid-template-columns:repeat(2,1fr)}
@@ -2068,4 +2164,7 @@ body.light .eq-task{background:#f7f9fa;border:1px solid var(--line)}
   .habits-kpis{flex-direction:column}
   .hv-week{flex-wrap:wrap}
   .hv-add-row{flex-direction:column}
+  .diary-view{padding:18px 16px}
+  .diary-kpis{flex-direction:column}
+  .diary-mood-btn{font-size:20px;width:36px;height:36px}
 }

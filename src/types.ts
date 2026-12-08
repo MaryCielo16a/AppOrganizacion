@@ -41,6 +41,15 @@ export interface Subtask {
   enProceso: boolean;
 }
 
+/** Una entrada del diario personal. */
+export interface DiaryEntry {
+  id: string;
+  fecha: string;
+  contenido: string;
+  emoji: string;
+  creado: string;
+}
+
 /** Un hábito diario vinculado a una meta. */
 export interface Habit {
   id: string;
@@ -133,6 +142,7 @@ export interface PersistedState {
   areas: Area[];
   goals: Goal[];
   habits: Habit[];
+  diario: DiaryEntry[];
 }
 
 export type PomodoroMode = 'pomodoro' | 'short' | 'long';
@@ -151,7 +161,8 @@ export type BuiltinView =
   | 'rutina'
   | 'habitos'
   | 'asistente'
-  | 'estadisticas';
+  | 'estadisticas'
+  | 'diario';
 
 /** Vista activa: una de las integradas o `lista:<id>` para una lista propia. */
 export type ViewId = BuiltinView | `lista:${string}`;
