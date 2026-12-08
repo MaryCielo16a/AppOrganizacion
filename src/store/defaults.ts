@@ -45,4 +45,5 @@ export const INITIAL_STATE: PersistedState = {
   areas: DEFAULT_AREAS,
   goals: [],
   habits: [],
+  diario: [],
 };

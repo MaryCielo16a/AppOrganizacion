@@ -19,6 +19,7 @@ import { OnboardingGuide } from './components/OnboardingGuide';
 import { FocusOverlay } from './components/FocusOverlay';
 import { StatsView } from './components/StatsView';
 import { HabitsView } from './components/HabitsView';
+import { DiaryView } from './components/DiaryView';
 import { NotificationBanner } from './components/NotificationBanner';
 import { Gamification } from './components/Gamification';
 import { mmss } from './utils/date';
@@ -152,6 +153,8 @@ export function App() {
             <RoutineView />
           ) : vista === 'habitos' ? (
             <HabitsView />
+          ) : vista === 'diario' ? (
+            <DiaryView />
           ) : vista === 'estadisticas' ? (
             <StatsView />
           ) : vista === 'asistente' ? (

@@ -1,5 +1,6 @@
 import type {
   Area,
+  DiaryEntry,
   Goal,
   GoalFocus,
   GoalHorizon,
@@ -51,6 +52,9 @@ export type Action =
   | { type: 'REORDER_SUBTASK'; taskId: string; dragId: string; refId: string }
   | { type: 'REORDER_TASK'; dragId: string; refId: string; position: 'before' | 'after' }
   | { type: 'RESET_MI_DIA' }
+  | { type: 'ADD_DIARY'; fecha: string; contenido: string; emoji: string }
+  | { type: 'UPDATE_DIARY'; id: string; patch: Partial<DiaryEntry> }
+  | { type: 'DELETE_DIARY'; id: string }
   | { type: 'SEED_EXAMPLES' }
   | { type: 'LOAD_CLOUD'; state: PersistedState };
 
@@ -324,6 +328,26 @@ export function reducer(state: PersistedState, action: Action): PersistedState {
         tareas: state.tareas.map((t) => (t.miDia ? { ...t, miDia: false } : t)),
       };
 
+    case 'ADD_DIARY': {
+      const entry: DiaryEntry = {
+        id: uid(),
+        fecha: action.fecha,
+        contenido: action.contenido,
+        emoji: action.emoji,
+        creado: new Date().toISOString(),
+      };
+      return { ...state, diario: [entry, ...state.diario] };
+    }
+
+    case 'UPDATE_DIARY':
+      return {
+        ...state,
+        diario: state.diario.map((e) => e.id === action.id ? { ...e, ...action.patch } : e),
+      };
+
+    case 'DELETE_DIARY':
+      return { ...state, diario: state.diario.filter((e) => e.id !== action.id) };
+
     case 'LOAD_CLOUD':
       return action.state;
 
@@ -401,6 +425,15 @@ export function hydrate(guardado: PersistedState): PersistedState {
           diasCompletados: Array.isArray(h.diasCompletados) ? h.diasCompletados : [],
           creado: h.creado ?? new Date().toISOString(),
           hora: h.hora ?? '',
+        }))
+      : [],
+    diario: Array.isArray((guardado as any).diario)
+      ? (guardado as any).diario.map((e: any) => ({
+          id: e.id ?? uid(),
+          fecha: e.fecha ?? '',
+          contenido: e.contenido ?? '',
+          emoji: e.emoji ?? '',
+          creado: e.creado ?? new Date().toISOString(),
         }))
       : [],
   };
